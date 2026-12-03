@@ -16,13 +16,13 @@
 
 #include <ecran-lcd/ecran-lcd.h>
 
+
 // --- Variables globales (déclarées « extern » dans le .h) ---
 /*Bouton boutonPrecedent = {BROCHE_BOUTON_PRECEDENT, LOW, LOW, 0};
 Bouton boutonSuivant = {BROCHE_BOUTON_SUIVANT, LOW, LOW, 0};
 Bouton boutonVolumeMoins = {BROCHE_BOUTON_VOLUME_MOINS, LOW, LOW, 0};
 Bouton boutonVolumePlus = {BROCHE_BOUTON_VOLUME_PLUS, LOW, LOW, 0};
-
-unsigned long debutAffichageBouton = 0;*/
+*/
 
 LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
@@ -62,10 +62,6 @@ int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 =
 void EcranInit() {
   ModeLCD = 0;
 
-  pinMode(BROCHE_BOUTON_PRECEDENT, INPUT_PULLUP);
-  pinMode(BROCHE_BOUTON_SUIVANT, INPUT_PULLUP);
-  pinMode(BROCHE_BOUTON_SELECTION, INPUT_PULLUP);
-
   lcd.begin(16, 2);
   lcd.clear();
 
@@ -104,7 +100,6 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
   unsigned long MillisSelectActuel = millis();
 
   static int ModePrecedent = 0;
-  //static int IndexMusique = 0;
   static bool BoutonONS = false;
   static bool AffichageTempo;
 
@@ -403,6 +398,8 @@ void AfficherVolume(int pourcentage) {
   }
 }
 
+
+/*
 BoutonNavigation LireBoutonNavigation() {
 
   if (digitalRead(BROCHE_BOUTON_PRECEDENT) == LOW) {
@@ -426,4 +423,4 @@ BoutonNavigation LireBoutonNavigation() {
   }
 
   return AUCUN_BOUTON;
-}
+}*/

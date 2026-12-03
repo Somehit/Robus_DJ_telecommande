@@ -22,6 +22,7 @@
 
 #include <Arduino.h>
 #include <LiquidCrystal.h>
+#include <boutons/boutons.h>
 //#include <config.h>
 
 
@@ -52,15 +53,6 @@ const unsigned long DUREE_AFFICHAGE_FIN = 2000;
 const unsigned long DUREE_AFFICHAGE_VOLUME = 2000;
 const unsigned long DUREE_AFFICHAGE_PLAY = 2000;
 
-// Boutons de navigation (à confirmer)
-const int BROCHE_BOUTON_PRECEDENT = 30;
-const int BROCHE_BOUTON_SUIVANT = 31;
-const int BROCHE_BOUTON_PAUSE = 30;
-const int BROCHE_BOUTON_PLAY = 31;
-const int BROCHE_BOUTON_SELECTION = 32;
-
-const int BROCHE_VOLUME = 32;
-
 
 //Définition des mode du LCD
 const int MODE_SELECTION = 0;
@@ -74,20 +66,6 @@ const int ETAT_PLAYING = 0;
 const int ETAT_PAUSE = 1;
 const int ETAT_PLAY = 2;
 
-enum BoutonNavigation : uint8_t {
-  AUCUN_BOUTON,
-  BOUTON_PRECEDENT,
-  BOUTON_SUIVANT,
-  BOUTON_SELECTION,
-  BOUTON_PAUSE,
-  BOUTON_PLAY
-};
-
-/*extern Bouton boutonPrecedent;
-extern Bouton boutonSuivant;
-extern Bouton boutonVolumeMoins;
-extern Bouton boutonVolumePlus;*/
-extern unsigned long debutAffichageBouton; // en millisecondes
 
 /** @brief Démarre l'écran LCD et affiche le message d'accueil. */
 void EcranInit();
@@ -143,10 +121,8 @@ void ActualiserEcran();
 /** @brief Configure les broches des boutons de navigation (E8). */
 void BoutonsNavigationInit();
 
-/**
- * @brief Indique quel bouton de navigation vient d'être appuyé.
- * @return Bouton appuyé, ou AUCUN_BOUTON.
- */
-BoutonNavigation LireBoutonNavigation();
+
+
+
 
 #endif
