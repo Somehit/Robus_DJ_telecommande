@@ -1,8 +1,6 @@
 #include <Arduino.h>
 #include <ecran-lcd/ecran-lcd.h>
 #include <boutons/boutons.h>
-#include <WiFi.h>
-#include <radio/radio.h>
 
 
 
@@ -53,25 +51,11 @@ int* ptrMusiqueActuelle = &MusiqueActuelle;
 
 void setup()
 {
-    Serial.begin(115200);
     EcranInit();
     BoutonsInit();
-    radioInit();
-
-    Serial.print("Telecommande prete. Ma MAC : ");
 }
 
 void loop()
 {
-  //ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
-
-    Serial.println(WiFi.macAddress());
-  // Affiche chaque message radio recu (ESP-NOW)
-  Message m;
-  while (radioLireMessage(m)) {
-    Serial.printf("Recu : type=%u seq=%u contenu=%02X %02X %02X %02X %02X %02X\n",
-                  m.type, m.sequence,
-                  m.contenu[0], m.contenu[1], m.contenu[2],
-                  m.contenu[3], m.contenu[4], m.contenu[5]);
-  }
+  ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
 }
