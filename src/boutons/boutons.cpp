@@ -11,7 +11,7 @@ void BoutonsInit() {
   MemoirePause = false;
 }
 
-BoutonNavigation LireBoutonNavigation() {
+BoutonsNavigation LireBoutonNavigation() {
 
   if (digitalRead(BROCHE_ENCODEUR_CLK) == LOW) {
     if (digitalRead(BROCHE_ENCODEUR_DT) == LOW) {
@@ -40,11 +40,11 @@ BoutonNavigation LireBoutonNavigation() {
 
 
 
-BoutonNavigation LireBoutonMouvement() {
+//BoutonsNavigation LireBoutonMouvement() {
 
 /*  if (digitalRead(BROCHE_JOYSTICK_VRX) < )
   
   
   if (digitalRead(BROCHE_JOYSTICK_VRX) < )*/
 
-}
+

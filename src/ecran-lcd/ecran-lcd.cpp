@@ -45,20 +45,17 @@ byte CharPlay[] = {0b00000, 0b00000, 0b01000, 0b01100,
                    0b01110, 0b01100, 0b01000, 0b00000};
 
 unsigned long precedentMillis = 0; // Pour gérer le temps sans bloquer
-int etatDefilement =
-    0; // 0 = Pause initiale, 1 = En train de défiler, 2 = Pause de fin
+int etatDefilement = 0; // 0 = Pause initiale, 1 = En train de défiler, 2 = Pause de fin
 int indexDefilement = 0; // Position actuelle du défilement
 
 int volume;
-//int MusiqueActuelle;
+
 
 unsigned long MillisVolumePrecedent = 0;
 unsigned long MillisPlayPrecedent = 0;
 unsigned long MillisSelectPrecedent = 0;
-int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 =
-             // MODE_PAUSE, 4 = MODE_PLAY
+int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 = MODE_PAUSE, 4 = MODE_PLAY
 
-// Fonction utilitaire à appeler dès que vous changez la variable "num"
 void EcranInit() {
   ModeLCD = 0;
 

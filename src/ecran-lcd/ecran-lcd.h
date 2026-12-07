@@ -36,9 +36,7 @@ struct listeLecture {
 
 // Écran LCD
 const int rs = 13, en = 14, d4 = 27, d5 = 26, d6 = 25,
-          d7 = 33; // constante des pin du lcd
-const uint8_t LCD_NB_COLONNES = 16;
-const uint8_t LCD_NB_LIGNES = 2;
+          d7 = 33; // constante des broche du lcd
 
 // Contenu de chaque ligne
 const uint8_t LIGNE_TITRE = 0;
@@ -62,6 +60,7 @@ const int MODE_PAUSE =3;
 const int MODE_PLAY = 4;
 const int MODE_AFFICHAGE_TEMPO = 5;
 
+//Définition des états du mode affichage
 const int ETAT_PLAYING = 0;
 const int ETAT_PAUSE = 1;
 const int ETAT_PLAY = 2;

@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 
-enum BoutonNavigation : uint8_t {
+enum BoutonsNavigation : uint8_t {
   AUCUN_BOUTON,
   BOUTON_PRECEDENT,
   BOUTON_SUIVANT,
@@ -13,7 +13,7 @@ enum BoutonNavigation : uint8_t {
 };
 
 // A voir si on decide de faire aussi des diagonal
-enum BoutonMouvement : uint8_t {
+enum BoutonsMouvement : uint8_t {
   AUCUN_MOUVEMENT,
   AVANCE,
   RECULE,
@@ -39,7 +39,7 @@ void BoutonsInit();
  * @brief Indique quel bouton de navigation vient d'être appuyé.
  * @return Bouton appuyé, ou AUCUN_BOUTON.
  */
-BoutonNavigation LireBoutonNavigation();
+BoutonsNavigation LireBoutonNavigation();
 
 
 
