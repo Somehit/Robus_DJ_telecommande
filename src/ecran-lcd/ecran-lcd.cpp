@@ -146,7 +146,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       EffacerEcran();
     }
 
-    if ((MillisSelectActuel - MillisSelectPrecedent > DUREE_AFFICHAGE_PLAY) &&
+    if ((MillisSelectActuel - MillisSelectPrecedent > 3000) &&
         AffichageTempo) {
       AffichageTempo = false;
       ModeLCD = MODE_AFFICHAGE;

@@ -12,13 +12,25 @@ enum BoutonsNavigation : uint8_t {
   BOUTON_PLAY
 };
 
-// A voir si on decide de faire aussi des diagonal
-enum BoutonsMouvement : uint8_t {
+// A voir si on decide de faire aussi des diagonales
+enum ControleMouvement : uint8_t {
   AUCUN_MOUVEMENT,
   AVANCE,
   RECULE,
   TOURNE_GAUCHE,
-  TOURNE_DROITE,
+  TOURNE_DROITE
+};
+
+enum PositionJoystick : uint8_t {
+  MILLIEU,
+  HAUT,
+  BAS,
+  GAUCHE,
+  DROITE,
+  HAUT_GUACHE,
+  HAUT_DROIT,
+  BAS_GUACHE,
+  BAS_DROIT
 };
 
 
@@ -42,7 +54,10 @@ void BoutonsInit();
  */
 BoutonsNavigation LireBoutonNavigation();
 
-
-
+/**
+ * @brief Indique dans quel position le joystick est.
+ * @return Direction du joystick.
+ */
+PositionJoystick LirePositionJoystick();
 
 #endif
