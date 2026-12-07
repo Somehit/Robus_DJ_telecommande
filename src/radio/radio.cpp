@@ -10,7 +10,7 @@
 QueueHandle_t fileRadio = nullptr;
 
 // Appelée automatiquement à chaque message reçu (dans la tâche Wi-Fi, pas dans loop)
-void quandMessageRecu(const uint8_t *mac, const uint8_t *donnees, int taille)
+void quandMessageRecu(const esp_now_recv_info_t *info, const uint8_t *donnees, int taille)
 {
     if (taille != sizeof(Message)) return;      // pas un message de notre protocole
 
