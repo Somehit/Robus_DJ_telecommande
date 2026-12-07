@@ -3,7 +3,11 @@
 #include <boutons/boutons.h>
 
 
-listeLecture liste_chanson_artiste[64] = {
+
+
+
+
+listeLecture liste_chanson_artiste[NB_CHANSON_MAX+1] = {
     {"Ca m'enerve", "Helmut Fritz"},
     {"The bad touch", "Bloodhound Gang"},
     {"Lush Life", "Zara Larsson"},
@@ -33,8 +37,9 @@ listeLecture liste_chanson_artiste[64] = {
     {"Watermelon Sugar", "Harry Styles"},
     {"Deux frères", "PNL"},
     {"Zipette", "Ninho"},
-    {"Les Champs-Elysees", "Joe Dassin"},
-    {"Cette annee-la", "Claude François"}
+    {"Les champs-elysees", "Joe Dassin"},
+    {"Cette annee-la", "Claude François"},
+    {"test", "Mathieu Guenette"}
 };
 
 

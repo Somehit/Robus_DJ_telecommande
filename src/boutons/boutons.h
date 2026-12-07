@@ -23,15 +23,16 @@ enum BoutonsMouvement : uint8_t {
 
 
 // Boutons de navigation (à confirmer)
+
+const int BROCHE_ENCODEUR_CLK = 33;
+const int BROCHE_ENCODEUR_DT = 32;
+const int BROCHE_ENCODEUR_SW = 35;
+
+
 const int BROCHE_JOYSTICK_SW = 16;
-const int BROCHE_ENCODEUR_CLK = 17;
-const int BROCHE_ENCODEUR_DT = 18;
-const int BROCHE_ENCODEUR_SW = 19;
-
-
-const int BROCHE_JOYSTICK_VRX = 34;
-const int BROCHE_JOYSTICK_VRY = 35;
-const int BROCHE_VOLUME = 32;
+const int BROCHE_JOYSTICK_VRX = 22;
+const int BROCHE_JOYSTICK_VRY = 23;
+const int BROCHE_VOLUME = 34;
 
 void BoutonsInit();
 

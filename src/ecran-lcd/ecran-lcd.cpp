@@ -90,7 +90,7 @@ void EffacerEcran() {
 
 void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* MusiqueActuelle) {
 
-  int VolumeActuelle = (analogRead(BROCHE_VOLUME)) / 10;
+  int VolumeActuelle = 100.0/4095.0 * (analogRead(BROCHE_VOLUME));
   static int VolumePrecedent = VolumeActuelle; // = VolumeActuelle;
   bool VolumeChange = VolumeActuelle > (VolumePrecedent + 1) ||
                       VolumeActuelle < (VolumePrecedent - 1);
@@ -117,25 +117,31 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       AfficherSelection(listeChansonArtiste, *IndexMusique);
     }
 
-    if (LireBoutonNavigation() == BOUTON_PRECEDENT && BoutonONS == false &&
-        *IndexMusique > 0) {
+    if (LireBoutonNavigation() == BOUTON_PRECEDENT && BoutonONS == false ) {
       BoutonONS = true;
       MillisSelectPrecedent = MillisSelectActuel;
       EffacerEcran();
       *IndexMusique = *IndexMusique - 1;
+      if (*IndexMusique < 0){
+         *IndexMusique = NB_CHANSON_MAX;
+      }
+
     }
 
-    if (LireBoutonNavigation() == BOUTON_SUIVANT && BoutonONS == false &&
-        *IndexMusique < NB_CHANSON_MAX) {
+    if (LireBoutonNavigation() == BOUTON_SUIVANT && BoutonONS == false) {
       BoutonONS = true;
       MillisSelectPrecedent = MillisSelectActuel;
       EffacerEcran();
       *IndexMusique = *IndexMusique + 1;
+      if (*IndexMusique > NB_CHANSON_MAX){
+         *IndexMusique = 0;
+      }      
     }
 
     if (LireBoutonNavigation() == BOUTON_SELECTION && BoutonONS == false) {
       BoutonONS = true;
       *MusiqueActuelle = *IndexMusique;
+
       ModeLCD = MODE_AFFICHAGE;
       EffacerEcran();
     }
@@ -394,6 +400,7 @@ void AfficherVolume(int pourcentage) {
     lcd.write(byte(3));
   }
 }
+
 
 
 /*

@@ -26,7 +26,7 @@
 //#include <config.h>
 
 
-const uint8_t NB_CHANSON_MAX = 32;
+const uint8_t NB_CHANSON_MAX = 31;
 
 struct listeLecture {
   String chanson;
@@ -34,9 +34,9 @@ struct listeLecture {
 };
 
 
-// Écran LCD
-const int rs = 13, en = 14, d4 = 27, d5 = 26, d6 = 25,
-          d7 = 33; // constante des broche du lcd
+// Broche pour l'écran LCD
+const int rs = 13, en = 12, d4 = 14, d5 = 27, d6 = 26,
+          d7 = 25; // constante des broche du lcd
 
 // Contenu de chaque ligne
 const uint8_t LIGNE_TITRE = 0;
@@ -72,12 +72,6 @@ void EcranInit();
 /** @brief Efface l'écran. */
 void EffacerEcran();
 
-/**
- * @brief Écrit un texte sur une ligne de l'écran.
- * @param ligne Numéro de la ligne (0 à LCD_NB_LIGNES - 1).
- * @param texte Texte à afficher (20 caractères max).
- */
-void AfficherLigne(uint8_t ligne, const char *texte);
 
 
 
@@ -117,8 +111,6 @@ void AfficherBouton(const char *nomBouton);
 /** @brief Efface le nom du bouton après 1 seconde, sans bloquer. */
 void ActualiserEcran();
 
-/** @brief Configure les broches des boutons de navigation (E8). */
-void BoutonsNavigationInit();
 
 
 

@@ -16,7 +16,7 @@ BoutonsNavigation LireBoutonNavigation() {
   if (digitalRead(BROCHE_ENCODEUR_CLK) == LOW) {
     if (digitalRead(BROCHE_ENCODEUR_DT) == LOW) {
       return BOUTON_SUIVANT;
-    } else if (digitalRead(BROCHE_ENCODEUR_DT) == LOW) {
+    } else if (digitalRead(BROCHE_ENCODEUR_DT) == HIGH) {
       return BOUTON_PRECEDENT;
     }
   }
