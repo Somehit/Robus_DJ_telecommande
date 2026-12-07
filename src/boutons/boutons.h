@@ -12,15 +12,6 @@ enum BoutonsNavigation : uint8_t {
   BOUTON_PLAY
 };
 
-// A voir si on decide de faire aussi des diagonales
-enum ControleMouvement : uint8_t {
-  AUCUN_MOUVEMENT,
-  AVANCE,
-  RECULE,
-  TOURNE_GAUCHE,
-  TOURNE_DROITE
-};
-
 enum PositionJoystick : uint8_t {
   MILLIEU,
   HAUT,
@@ -33,13 +24,19 @@ enum PositionJoystick : uint8_t {
   BAS_DROIT
 };
 
+// A voir si on decide de faire aussi des diagonales
+enum ControleMouvement : uint8_t {
+  AUCUN_MOUVEMENT,
+  AVANCE,
+  RECULE,
+  TOURNE_GAUCHE,
+  TOURNE_DROITE
+};
 
-// Boutons de navigation (à confirmer)
 
 const int BROCHE_ENCODEUR_CLK = 33;
 const int BROCHE_ENCODEUR_DT = 32;
 const int BROCHE_ENCODEUR_SW = 35;
-
 
 const int BROCHE_JOYSTICK_SW = 16;
 const int BROCHE_JOYSTICK_VRX = 22;
