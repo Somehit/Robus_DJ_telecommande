@@ -54,9 +54,9 @@ PositionJoystick LirePositionJoystick() {
 
   bool haut = (vrx < SEUIL_BAS);
   bool bas = (vrx > SEUIL_HAUT);
-  bool gauche = (vry < SEUIL_BAS);
-  bool droite = (vry > SEUIL_HAUT);
-
+  bool droite = (vry < SEUIL_BAS);
+  bool gauche = (vry > SEUIL_HAUT);
+/*
   // Vérifie les diagonales
   if (haut && gauche)
     return HAUT_GUACHE;
@@ -66,6 +66,7 @@ PositionJoystick LirePositionJoystick() {
     return BAS_GUACHE;
   if (bas && droite)
     return BAS_DROIT;
+*/
 
   // Vérifie les directions
   if (haut)
@@ -101,12 +102,14 @@ unsigned long precedentMillisMan = 0;
 
 void ControlManuelle() {
  uint8_t Mouvement_Out[1] = {LirePositionJoystick()};
+ 
+ unsigned long MillisActuelMan = millis();
+ 
+ if ((MillisActuelMan - precedentMillisMan) >= 100) { 
+   precedentMillisMan = millis();
+   Message MessageMouvement = creerMessage(TYPE_MOVEMENT, Mouvement_Out , 1);
 
-  unsigned long MillisActuelMan = millis();
-
-  if ((MillisActuelMan - precedentMillisMan) >= 100) { 
-    precedentMillisMan = millis();
-    Message MessageMouvement = creerMessage(TYPE_MOVEMENT, Mouvement_Out , 1);
+   Serial.print(Mouvement_Out[0]);
     //Envoyer le message------------------------
     esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMouvement, sizeof(MessageMouvement));
   }

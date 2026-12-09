@@ -37,14 +37,14 @@ enum ControleMouvement : uint8_t {
 
 const int BROCHE_MODE_MAN = 5;
 
-const int BROCHE_ENCODEUR_CLK = 35;
-const int BROCHE_ENCODEUR_DT = 32;
-const int BROCHE_ENCODEUR_SW = 33;
+const int BROCHE_ENCODEUR_CLK = 22; //35
+const int BROCHE_ENCODEUR_DT = 23; //32
+const int BROCHE_ENCODEUR_SW = 16; //33
 
-const int BROCHE_JOYSTICK_SW = 16;
-const int BROCHE_JOYSTICK_VRX = 22;
-const int BROCHE_JOYSTICK_VRY = 23;
-const int BROCHE_VOLUME = 34;
+const int BROCHE_JOYSTICK_SW = 32;
+const int BROCHE_JOYSTICK_VRX = 35;
+const int BROCHE_JOYSTICK_VRY = 34;
+const int BROCHE_VOLUME = 33;
 
 void BoutonsInit();
 

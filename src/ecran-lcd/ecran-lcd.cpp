@@ -54,6 +54,7 @@ void EcranInit() {
   ModeLCD = MODE_SELECTION;
   
   lcd.begin(16, 2);
+
   lcd.clear();
 
   lcd.createChar(0, CharMusicNoteUp);
@@ -187,6 +188,11 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       ModeLCD = MODE_SELECTION;
       EffacerEcran();
     }
+    if (LireBoutonNavigation() == BOUTON_PAUSE && BoutonONS == false) {
+      BoutonONS = true;
+      ModeLCD = MODE_PAUSE;
+      EffacerEcran();
+    }
   }
 
   if (ModeLCD == MODE_PAUSE) {
@@ -196,7 +202,8 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       AfficherMusique(listeChansonArtiste, *IndexMusique, ETAT_PAUSE);
     }
 
-    if (LireBoutonNavigation() == BOUTON_PRECEDENT && BoutonONS == false) {
+    if (LireBoutonNavigation() == BOUTON_PLAY
+     && BoutonONS == false) {
       BoutonONS = true;
       MillisPlayPrecedent = millis();
       ModeLCD = MODE_PLAY;

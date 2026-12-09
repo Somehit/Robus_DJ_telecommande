@@ -12,7 +12,7 @@ const uint8_t MAC_MANETTE[] = {0x28, 0x05, 0xA5, 0xE3, 0x07, 0x2C};  //28:05:A5:
 
 
 // Adresse MAC de l'ESP du Robot (à remplacer par la vraie)
-const uint8_t MAC_ROBOT[] = {0x24, 0x6F, 0x28, 0x00, 0x00, 0x00};
+const uint8_t MAC_ROBOT[] = {0xCC, 0xDB, 0xA7, 0x99, 0x68, 0x8C}; //CC:DB:A7:99:68:8C
 
 // Nombre de messages que la file peut garder en attente
 const uint8_t TAILLE_FILE_RADIO = 8;

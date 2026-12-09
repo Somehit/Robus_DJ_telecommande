@@ -24,6 +24,10 @@ void quandMessageRecu(const uint8_t *mac, const uint8_t *donnees, int taille)
 }
 
 
+void OnDataSent(const wifi_tx_info_t *info, esp_now_send_status_t status) {
+  Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Envoi reussi" : "Echec de l'envoi");
+}
+
 void radioInit()
 {
     WiFi.mode(WIFI_STA);
@@ -33,7 +37,7 @@ void radioInit()
         return;
     }
 
-    //esp_now_register_send_cb(OnDataSent);
+    esp_now_register_send_cb(OnDataSent);
     esp_now_peer_info_t InfoRobot;
     memcpy(InfoRobot.peer_addr, MAC_ROBOT, 6);
     InfoRobot.channel = 0;

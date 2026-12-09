@@ -70,13 +70,16 @@ void loop() {
 //Serial.println(ModeManuel());
 // Serial.println(analogRead(BROCHE_VOLUME));
 // Serial.println(100.0/4095.0 * (analogRead(BROCHE_VOLUME)));
-//Serial.println(digitalRead(BROCHE_MODE_MAN));
+//Serial.println(digitalRead(BROCHE_JOYSTICK_SW));
 ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
 
+
+
   if (ModeManuel()){
-    Serial.println(LirePositionJoystick());
-    Serial.println(analogRead(BROCHE_JOYSTICK_VRX));
-    Serial.println(analogRead(BROCHE_JOYSTICK_VRY));
+   // Serial.println(LirePositionJoystick());
+    ControlManuelle();
+    //Serial.println(analogRead(BROCHE_JOYSTICK_VRX));
+    //Serial.println(analogRead(BROCHE_JOYSTICK_VRY));
   }
   
 }
