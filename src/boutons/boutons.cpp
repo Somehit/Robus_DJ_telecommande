@@ -105,7 +105,7 @@ void ControlManuelle() {
  
  unsigned long MillisActuelMan = millis();
  
- if ((MillisActuelMan - precedentMillisMan) >= 100) { 
+ if ((MillisActuelMan - precedentMillisMan) >= 200) { 
    precedentMillisMan = millis();
    Message MessageMouvement = creerMessage(TYPE_MOVEMENT, Mouvement_Out , 1);
 

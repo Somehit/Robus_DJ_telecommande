@@ -49,16 +49,17 @@ int *ptrMusiqueActuelle = &MusiqueActuelle;
 
 void setup() {
 delay(1000);
+Serial.begin(115200);
 
   EcranInit();
   BoutonsInit();
+
   radioInit();
 
   
   IndexMusique = 0;
   MusiqueActuelle = 0;
   
-  Serial.begin(115200);
 
   Serial.print("Adresse MAC : ");
   Serial.println(WiFi.macAddress());

@@ -28,6 +28,8 @@ void OnDataSent(const wifi_tx_info_t *info, esp_now_send_status_t status) {
   Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Envoi reussi" : "Echec de l'envoi");
 }
 
+esp_now_peer_info_t InfoRobot;
+
 void radioInit()
 {
     WiFi.mode(WIFI_STA);
@@ -38,7 +40,8 @@ void radioInit()
     }
 
     esp_now_register_send_cb(OnDataSent);
-    esp_now_peer_info_t InfoRobot;
+
+
     memcpy(InfoRobot.peer_addr, MAC_ROBOT, 6);
     InfoRobot.channel = 0;
     InfoRobot.encrypt = false;
@@ -46,7 +49,9 @@ void radioInit()
     if (esp_now_add_peer(&InfoRobot) != ESP_OK){
         Serial.println("Impossible d'ajouter le destinataire");
     return;
-  }
+  }else {
+    Serial.println("destinataire Ajouter");
+}
 
     fileRadio = xQueueCreate(TAILLE_FILE_RADIO, sizeof(Message));
     //esp_now_register_recv_cb(quandMessageRecu);

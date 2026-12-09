@@ -100,11 +100,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
                       (VolumeActuelle < (VolumePrecedent - 1));
   unsigned long MillisSelectActuel = millis();
 
-  // Serial.println(VolumeActuelle);
-  // Serial.println(VolumeActuelle < (VolumePrecedent - 5));
 
-  // if (VolumeActuelle < (VolumePrecedent - 5)) 
-  //   delay(1000000);
 
 
   static int ModePrecedent = 0;
@@ -152,9 +148,10 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       BoutonONS = true;
       *MusiqueActuelle = *IndexMusique;
 
-      Musique_Out[0] = *MusiqueActuelle;
+      Musique_Out[0] = (*MusiqueActuelle)+1;
       Message MessageMusique = creerMessage(TYPE_SELECT_SONG, Musique_Out, 1);
       //Envoyer le message---------------------------
+          esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMusique, sizeof(MessageMusique));
 
       ModeLCD = MODE_AFFICHAGE;
       EffacerEcran();
@@ -190,6 +187,13 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
     }
     if (LireBoutonNavigation() == BOUTON_PAUSE && BoutonONS == false) {
       BoutonONS = true;
+
+
+      uint8_t Pause_Out[1] = {1};
+      Message MessagePause = creerMessage(TYPE_PAUSE_PLAY, Pause_Out, 1);
+      esp_now_send(MAC_ROBOT, (uint8_t *) &MessagePause, sizeof(MessagePause));
+
+
       ModeLCD = MODE_PAUSE;
       EffacerEcran();
     }
@@ -205,6 +209,11 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
     if (LireBoutonNavigation() == BOUTON_PLAY
      && BoutonONS == false) {
       BoutonONS = true;
+
+      uint8_t Play_Out[1] = {0};
+      Message MessagePlay = creerMessage(TYPE_PAUSE_PLAY, Play_Out, 1);
+      esp_now_send(MAC_ROBOT, (uint8_t *) &MessagePlay, sizeof(MessagePlay));
+
       MillisPlayPrecedent = millis();
       ModeLCD = MODE_PLAY;
       EffacerEcran();
@@ -246,8 +255,10 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
 
       uint8_t Volume_Out[1] = {VolumeActuelle};
       Message MessageVolume = creerMessage(TYPE_VOLUME, Volume_Out, 1);
+            esp_now_send(MAC_ROBOT, (uint8_t *) &MessageVolume, sizeof(MessageVolume));
       //Envoyer le message-------------------------------------------------------
 
+      
       EffacerEcran();
     }
   }
