@@ -56,17 +56,17 @@ PositionJoystick LirePositionJoystick() {
   bool bas = (vrx > SEUIL_HAUT);
   bool droite = (vry < SEUIL_BAS);
   bool gauche = (vry > SEUIL_HAUT);
-/*
+
   // Vérifie les diagonales
   if (haut && gauche)
-    return HAUT_GUACHE;
+    return HAUT_GAUCHE;
   if (haut && droite)
     return HAUT_DROIT;
   if (bas && gauche)
-    return BAS_GUACHE;
+    return BAS_GAUCHE;
   if (bas && droite)
     return BAS_DROIT;
-*/
+
 
   // Vérifie les directions
   if (haut)

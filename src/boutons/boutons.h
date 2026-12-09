@@ -20,9 +20,9 @@ enum PositionJoystick : uint8_t {
   BAS,
   GAUCHE,
   DROITE,
-  HAUT_GUACHE,
+  HAUT_GAUCHE,
   HAUT_DROIT,
-  BAS_GUACHE,
+  BAS_GAUCHE,
   BAS_DROIT
 };
 

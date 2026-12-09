@@ -17,7 +17,7 @@ TYPE_PREVIOUS_SONG = 5,
 TYPE_SELECT_SONG = 6, //numero de chanson 1-32
 TYPE_PAUSE_PLAY = 7, //0=play 1=pause
 TYPE_SWITCH_MODE = 8, //0=auto 1=manuel
-TYPE_MOVEMENT = 9, // 0=rien 1=avance 2=recul 3=gauche 4=droite
+TYPE_MOVEMENT = 9, // 0=rien 1=avance 2=recul 3=gauche 4=droite 5=Avance_Gauche 6=Avance_Droite 7=Recule_Gauche 8=Recule_Droite
 TYPE_MOVEMENT_MODE = 10,
 TYPE_STOP_URGENCE = 11,
 TYPE_ETAT_MUSIQUE = 12,
@@ -25,6 +25,9 @@ TYPE_SLOT_1 = 13, // on ajoute en plus au cas ou
 TYPE_SLOT_2 = 14,
 TYPE_SLOT_3 = 15,
 };
+
+
+
 
 // ---------- Le message ----------
 // "packed" : le compilateur n'ajoute aucun octet de remplissage

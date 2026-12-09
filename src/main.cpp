@@ -4,7 +4,7 @@
 #include <protocole/protocole.h>
 #include <radio/radio.h>
 
-
+/*
 listeLecture liste_chanson_artiste[32] = {
     {"Ca m'enerve", "Helmut Fritz"},
     {"The bad touch", "Bloodhound Gang"},
@@ -38,6 +38,40 @@ listeLecture liste_chanson_artiste[32] = {
     {"Les champs-elysees", "Joe Dassin"},
     {"Cette annee-la", "Claude François"},
     {"test", "Mathieu Guenette"}
+};*/
+listeLecture liste_chanson_artiste[32] = {
+  {"Ca m'enerve", "Helmut Fritz"},
+    {"Turn Down for What", "DJ Snake & Lil Jon"},
+    {"I Was Made for Lovin' You", "Kiss "},
+    {"Melanine", "Heuss l'Enfoire"},
+    {"Get Lucky", "Daft Punk"},
+    {"California Gurls", "Katy Perry"},
+    {"Light Years (feat. Inez)", "John Summit"},
+    {"Into the Groove", "Madonna"},
+    {"Mentir", "Marie-Mai"},
+    {"Under the Bridge", "Red Hot Chili Peppers"},
+    {"Shut Up and Drive", "Rihanna"},
+    {"Whenever, Wherever", "Shakira"},
+    {"No Batidao", "ZXKAI & slxughter"},
+    {"One More Time", "Daft Punk"},
+    {"Passo Bem Solto (Slowed)", "ATLXS"},
+    {"Free Bird", "Lynyrd Skynyrd"},
+    {"Immortals", "Fall Out Boy"},
+    {"It's the Most Wonderful Time of the Year", "jschlatt"},
+    {"Let's Do It Again", "AngryBaby"},
+    {"Alors on danse", "Stromae"},
+    {"Deux frères", "PNL"},
+    {"Zipette", "Ninho"},
+    {"Les champs-elysees", "Joe Dassin"},
+    {"Cette annee-la", "Claude François"},
+    {"The bad touch", "Bloodhound Gang"},
+    {"Lush Life", "Zara Larsson"},
+    {"Womanizer", "Britney Spears"},
+    {"Easy Lover", "Philip Bailey & Phil Collins"},
+    {"I Gotta Feeling", "Black Eyed Peas"},
+    {"I Will Survive", "Gloria Gaynor"},
+    {"Crazy in Love (feat. Jay-Z)", "Beyonce"},
+    {"Watermelon Sugar", "Harry Styles"}
 };
 
 

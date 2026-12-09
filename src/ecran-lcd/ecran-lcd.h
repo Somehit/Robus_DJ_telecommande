@@ -51,7 +51,7 @@ const unsigned long DUREE_AFFICHAGE_DEBUT = 2000;
 const unsigned long DUREE_AFFICHAGE_DEFILEMENT = 700;
 const unsigned long DUREE_AFFICHAGE_FIN = 2000;
 const unsigned long DUREE_AFFICHAGE_VOLUME = 1500;
-const unsigned long DUREE_AFFICHAGE_PLAY = 2000;
+const unsigned long DUREE_AFFICHAGE_PLAY = 1200;
 const unsigned long DUREE_AFFICHAGE_SELECTION = 3000;
 
 

@@ -247,17 +247,17 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
     if (MillisVolumeActuel - MillisVolumePrecedent < DUREE_AFFICHAGE_VOLUME) {
 
       if (VolumeChange) {
-        AfficherVolume(VolumePrecedent);
+        AfficherVolume(VolumeActuelle);
       }
 
     } else {
-      ModeLCD = ModePrecedent;
-
+      
       uint8_t Volume_Out[1] = {VolumeActuelle};
       Message MessageVolume = creerMessage(TYPE_VOLUME, Volume_Out, 1);
-            esp_now_send(MAC_ROBOT, (uint8_t *) &MessageVolume, sizeof(MessageVolume));
+      esp_now_send(MAC_ROBOT, (uint8_t *) &MessageVolume, sizeof(MessageVolume));
       //Envoyer le message-------------------------------------------------------
-
+      
+      ModeLCD = ModePrecedent;
       
       EffacerEcran();
     }
