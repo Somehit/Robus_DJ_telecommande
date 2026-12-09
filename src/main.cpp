@@ -1,13 +1,11 @@
 #include <Arduino.h>
-#include <ecran-lcd/ecran-lcd.h>
 #include <boutons/boutons.h>
+#include <ecran-lcd/ecran-lcd.h>
+#include <protocole/protocole.h>
+#include <radio/radio.h>
 
 
-
-
-
-
-listeLecture liste_chanson_artiste[NB_CHANSON_MAX+1] = {
+listeLecture liste_chanson_artiste[32] = {
     {"Ca m'enerve", "Helmut Fritz"},
     {"The bad touch", "Bloodhound Gang"},
     {"Lush Life", "Zara Larsson"},
@@ -43,19 +41,47 @@ listeLecture liste_chanson_artiste[NB_CHANSON_MAX+1] = {
 };
 
 
+
+
 int IndexMusique, MusiqueActuelle;
-int* ptrIndexMusique = &IndexMusique;
-int* ptrMusiqueActuelle = &MusiqueActuelle;
+int *ptrIndexMusique = &IndexMusique;
+int *ptrMusiqueActuelle = &MusiqueActuelle;
 
+void setup() {
+delay(1000);
 
+  EcranInit();
+  BoutonsInit();
+  radioInit();
 
-void setup()
-{
-    EcranInit();
-    BoutonsInit();
+  
+  IndexMusique = 0;
+  MusiqueActuelle = 0;
+  
+  Serial.begin(115200);
+
+  Serial.print("Adresse MAC : ");
+  Serial.println(WiFi.macAddress());
+
 }
 
-void loop()
-{
-  ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
+void loop() {
+  //delay(500);
+//Serial.println(ModeManuel());
+// Serial.println(analogRead(BROCHE_VOLUME));
+// Serial.println(100.0/4095.0 * (analogRead(BROCHE_VOLUME)));
+//Serial.println(digitalRead(BROCHE_MODE_MAN));
+ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
+
+  if (ModeManuel()){
+    Serial.println(LirePositionJoystick());
+    Serial.println(analogRead(BROCHE_JOYSTICK_VRX));
+    Serial.println(analogRead(BROCHE_JOYSTICK_VRY));
+  }
+  
 }
+
+/*
+Message m = creerMessage(TYPE_VOLUME, nullptr, 0);
+esp_now_send(MAC_RBOT, (const uint8_t *)&m, sizeof(Message));
+*/

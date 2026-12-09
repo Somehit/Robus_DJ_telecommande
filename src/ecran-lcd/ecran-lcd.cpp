@@ -17,13 +17,6 @@
 #include <ecran-lcd/ecran-lcd.h>
 
 
-// --- Variables globales (déclarées « extern » dans le .h) ---
-/*Bouton boutonPrecedent = {BROCHE_BOUTON_PRECEDENT, LOW, LOW, 0};
-Bouton boutonSuivant = {BROCHE_BOUTON_SUIVANT, LOW, LOW, 0};
-Bouton boutonVolumeMoins = {BROCHE_BOUTON_VOLUME_MOINS, LOW, LOW, 0};
-Bouton boutonVolumePlus = {BROCHE_BOUTON_VOLUME_PLUS, LOW, LOW, 0};
-*/
-
 LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 byte CharMusicNoteUp[] = {0b00000, 0b01111, 0b01001, 0b01001,
@@ -57,8 +50,9 @@ unsigned long MillisSelectPrecedent = 0;
 int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 = MODE_PAUSE, 4 = MODE_PLAY
 
 void EcranInit() {
-  ModeLCD = 0;
-
+  
+  ModeLCD = MODE_SELECTION;
+  
   lcd.begin(16, 2);
   lcd.clear();
 
@@ -84,17 +78,33 @@ void EffacerEcran() {
 
   lcd.clear();
   etatDefilement = 0;
-  // indexDefilement = 0;
+  indexDefilement = 0;
   lcd.setCursor(0, 0);
 }
 
+      uint8_t Musique_Out[1];
 void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* MusiqueActuelle) {
 
-  int VolumeActuelle = 100.0/4095.0 * (analogRead(BROCHE_VOLUME));
-  static int VolumePrecedent = VolumeActuelle; // = VolumeActuelle;
-  bool VolumeChange = VolumeActuelle > (VolumePrecedent + 1) ||
-                      VolumeActuelle < (VolumePrecedent - 1);
+  static int RawVolumeTotal = 0;
+
+  for (int i = 0;i<50;i++){
+  RawVolumeTotal = RawVolumeTotal + analogRead(BROCHE_VOLUME);
+  }
+
+  int RawVolume = RawVolumeTotal/50;
+  int VolumeActuelle = 100.0/4095.0 * RawVolume;
+  RawVolumeTotal = 0;
+  static int VolumePrecedent = VolumeActuelle; 
+  bool VolumeChange = (VolumeActuelle > (VolumePrecedent + 1)) ||
+                      (VolumeActuelle < (VolumePrecedent - 1));
   unsigned long MillisSelectActuel = millis();
+
+  // Serial.println(VolumeActuelle);
+  // Serial.println(VolumeActuelle < (VolumePrecedent - 5));
+
+  // if (VolumeActuelle < (VolumePrecedent - 5)) 
+  //   delay(1000000);
+
 
   static int ModePrecedent = 0;
   static bool BoutonONS = false;
@@ -105,7 +115,6 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
     if (ModeLCD != MODE_VOLUME) {
       ModePrecedent = ModeLCD;
     }
-
     MillisVolumePrecedent = millis();
     ModeLCD = MODE_VOLUME;
   }
@@ -142,11 +151,15 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       BoutonONS = true;
       *MusiqueActuelle = *IndexMusique;
 
+      Musique_Out[0] = *MusiqueActuelle;
+      Message MessageMusique = creerMessage(TYPE_SELECT_SONG, Musique_Out, 1);
+      //Envoyer le message---------------------------
+
       ModeLCD = MODE_AFFICHAGE;
       EffacerEcran();
     }
 
-    if ((MillisSelectActuel - MillisSelectPrecedent > 3000) &&
+    if ((MillisSelectActuel - MillisSelectPrecedent > DUREE_AFFICHAGE_SELECTION) &&
         AffichageTempo) {
       AffichageTempo = false;
       ModeLCD = MODE_AFFICHAGE;
@@ -218,11 +231,16 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
     if (MillisVolumeActuel - MillisVolumePrecedent < DUREE_AFFICHAGE_VOLUME) {
 
       if (VolumeChange) {
-        AfficherVolume(VolumeActuelle);
+        AfficherVolume(VolumePrecedent);
       }
 
     } else {
       ModeLCD = ModePrecedent;
+
+      uint8_t Volume_Out[1] = {VolumeActuelle};
+      Message MessageVolume = creerMessage(TYPE_VOLUME, Volume_Out, 1);
+      //Envoyer le message-------------------------------------------------------
+
       EffacerEcran();
     }
   }
@@ -230,6 +248,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
   if (VolumeChange) {
     VolumePrecedent = VolumeActuelle;
   }
+  return;
 }
 
 void AfficherSelection(listeLecture listeChansonArtiste[], int num) {
@@ -402,29 +421,3 @@ void AfficherVolume(int pourcentage) {
 }
 
 
-
-/*
-BoutonNavigation LireBoutonNavigation() {
-
-  if (digitalRead(BROCHE_BOUTON_PRECEDENT) == LOW) {
-    return BOUTON_PRECEDENT;
-  }
-
-  if (digitalRead(BROCHE_BOUTON_SUIVANT) == LOW) {
-    return BOUTON_SUIVANT;
-  }
-
-  if (digitalRead(BROCHE_BOUTON_SELECTION) == LOW) {
-    return BOUTON_SELECTION;
-  }
-
-  if (digitalRead(BROCHE_BOUTON_PAUSE) == LOW) {
-    return BOUTON_PAUSE;
-  }
-
-  if (digitalRead(BROCHE_BOUTON_PLAY) == LOW) {
-    return BOUTON_PLAY;
-  }
-
-  return AUCUN_BOUTON;
-}*/

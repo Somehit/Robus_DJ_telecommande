@@ -2,6 +2,8 @@
 #define BOUTONS_H
 
 #include <Arduino.h>
+#include <protocole/protocole.h>
+#include <radio/radio.h>
 
 enum BoutonsNavigation : uint8_t {
   AUCUN_BOUTON,
@@ -33,10 +35,11 @@ enum ControleMouvement : uint8_t {
   TOURNE_DROITE
 };
 
+const int BROCHE_MODE_MAN = 5;
 
-const int BROCHE_ENCODEUR_CLK = 33;
+const int BROCHE_ENCODEUR_CLK = 35;
 const int BROCHE_ENCODEUR_DT = 32;
-const int BROCHE_ENCODEUR_SW = 35;
+const int BROCHE_ENCODEUR_SW = 33;
 
 const int BROCHE_JOYSTICK_SW = 16;
 const int BROCHE_JOYSTICK_VRX = 22;
@@ -56,5 +59,13 @@ BoutonsNavigation LireBoutonNavigation();
  * @return Direction du joystick.
  */
 PositionJoystick LirePositionJoystick();
+
+/**
+ * @brief Indique si on est en mode manuel.
+ * @return 1 pour manuel et 0 pour auto.
+ */
+bool ModeManuel();
+
+void ControlManuelle();
 
 #endif

@@ -1,10 +1,7 @@
-#include "radio.h"
+#include <radio/radio.h>
 
 
-#include <Arduino.h>
-#include <WiFi.h>
-#include <esp_now.h>
-#include "radio.h"
+
 
 // La file des messages reçus par radio
 QueueHandle_t fileRadio = nullptr;
@@ -36,19 +33,26 @@ void radioInit()
         return;
     }
 
-    esp_now_peer_info_t manette = {};
-    memcpy(manette.peer_addr, MAC_MANETTE, 6);
-    manette.channel = 0;
-    manette.encrypt = false;
-    esp_now_add_peer(&manette);
+    //esp_now_register_send_cb(OnDataSent);
+    esp_now_peer_info_t InfoRobot;
+    memcpy(InfoRobot.peer_addr, MAC_ROBOT, 6);
+    InfoRobot.channel = 0;
+    InfoRobot.encrypt = false;
+
+    if (esp_now_add_peer(&InfoRobot) != ESP_OK){
+        Serial.println("Impossible d'ajouter le destinataire");
+    return;
+  }
 
     fileRadio = xQueueCreate(TAILLE_FILE_RADIO, sizeof(Message));
-    esp_now_register_recv_cb(quandMessageRecu);
+    //esp_now_register_recv_cb(quandMessageRecu);
 }
+
+
 
 bool radioLireMessage(Message &sortie)
 {
-    if (fileRadio == nullptr) return false;              // radioInit n'a pas fonctionné
+    if (fileRadio == nullptr) return false;                  // radioInit n'a pas fonctionné
     return xQueueReceive(fileRadio, &sortie, 0) == pdTRUE;   // 0 = ne pas attendre
 }
 
@@ -59,3 +63,6 @@ bool radioEnvoyerMessage(const Message &message)
     esp_err_t resultat = esp_now_send(MAC_MANETTE, (const uint8_t *)&message, sizeof(Message));
     return resultat == ESP_OK;
 }
+
+
+

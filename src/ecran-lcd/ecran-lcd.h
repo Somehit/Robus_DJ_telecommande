@@ -23,7 +23,9 @@
 #include <Arduino.h>
 #include <LiquidCrystal.h>
 #include <boutons/boutons.h>
-//#include <config.h>
+#include <protocole/protocole.h>
+#include <radio/radio.h>
+
 
 
 const uint8_t NB_CHANSON_MAX = 31;
@@ -35,8 +37,8 @@ struct listeLecture {
 
 
 // Broche pour l'écran LCD
-const int rs = 13, en = 12, d4 = 14, d5 = 27, d6 = 26,
-          d7 = 25; // constante des broche du lcd
+const int rs = 25, en = 26, d4 = 27, d5 = 14, d6 = 12,
+          d7 = 13; // constante des broche du lcd
 
 // Contenu de chaque ligne
 const uint8_t LIGNE_TITRE = 0;
@@ -48,8 +50,9 @@ const uint8_t LIGNE_BOUTON = 3;
 const unsigned long DUREE_AFFICHAGE_DEBUT = 2000;
 const unsigned long DUREE_AFFICHAGE_DEFILEMENT = 700;
 const unsigned long DUREE_AFFICHAGE_FIN = 2000;
-const unsigned long DUREE_AFFICHAGE_VOLUME = 2000;
+const unsigned long DUREE_AFFICHAGE_VOLUME = 1500;
 const unsigned long DUREE_AFFICHAGE_PLAY = 2000;
+const unsigned long DUREE_AFFICHAGE_SELECTION = 3000;
 
 
 //Définition des mode du LCD
@@ -102,13 +105,8 @@ void AfficherMusique(listeLecture liste_chanson_artiste[], int num, int etat);
  */
 void AfficherVolume (int pourcentage);
 
-/**
- * @brief Affiche le bouton appuyé pendant 1 seconde (E7).
- * @param nomBouton Nom du bouton à afficher.
- */
-void AfficherBouton(const char *nomBouton);
 
-/** @brief Efface le nom du bouton après 1 seconde, sans bloquer. */
+
 void ActualiserEcran();
 
 
