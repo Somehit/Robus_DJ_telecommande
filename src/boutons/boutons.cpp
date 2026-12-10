@@ -1,8 +1,10 @@
 #include "boutons.h"
 
-
 bool MemoirePause;
 bool EtatPrecedent;
+BoutonsNavigation BoutonPrecedent;
+
+unsigned long Millis67Precedent = -1;
 
 void BoutonsInit() {
   pinMode(BROCHE_ENCODEUR_CLK, INPUT_PULLUP);
@@ -12,11 +14,22 @@ void BoutonsInit() {
   pinMode(BROCHE_MODE_MAN, INPUT_PULLUP);
 
   EtatPrecedent = digitalRead(BROCHE_MODE_MAN);
+  BoutonPrecedent = AUCUN_BOUTON;
   MemoirePause = false;
 }
 
+// Fontionne mais Empeche les commande quand entre deux coche
 BoutonsNavigation LireBoutonNavigation() {
 
+  if ((digitalRead(BROCHE_ENCODEUR_SW) == LOW)) {
+    return BOUTON_SELECTION;
+  }
+
+  if (digitalRead(BROCHE_JOYSTICK_SW) == LOW) {
+    if (Millis67Precedent == -1) {
+      Millis67Precedent = millis();
+    }
+  }
   if (digitalRead(BROCHE_ENCODEUR_CLK) == LOW) {
     if (digitalRead(BROCHE_ENCODEUR_DT) == LOW) {
       return BOUTON_PRECEDENT;
@@ -24,23 +37,56 @@ BoutonsNavigation LireBoutonNavigation() {
       return BOUTON_SUIVANT;
     }
   }
-  if ((digitalRead(BROCHE_ENCODEUR_SW) == LOW)) {
-    return BOUTON_SELECTION;
+
+  if (Millis67Precedent != -1) {
+
+    if (digitalRead(BROCHE_JOYSTICK_SW) == HIGH) {
+      if (millis() - Millis67Precedent < 3000) {
+        Serial.println("===============================================");
+        Millis67Precedent = -1;
+        return BOUTON_PAUSE_PLAY;
+      } else {
+        Serial.println("==mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm=");
+        Millis67Precedent = -1;
+        return BOUTON_67;
+      }
+    }
   }
 
-  if ((digitalRead(BROCHE_JOYSTICK_SW) == LOW)) {
-    if (MemoirePause == false) {
-      MemoirePause = true;
-      return BOUTON_PAUSE;
-    }
-    if (MemoirePause == true) {
-      MemoirePause = false;
-      return BOUTON_PLAY;
-    }
-  }
   return AUCUN_BOUTON;
 }
 
+/* BoutonsNavigation LireBoutonNavigation() {
+  static int DernierEtatCLK = HIGH;
+  BoutonsNavigation BoutonActuel = AUCUN_BOUTON;
+
+  //Bouton de l'encodeur
+  if (digitalRead(BROCHE_ENCODEUR_SW) == LOW) {
+    BoutonActuel = BOUTON_SELECTION;
+  }
+  //Bouton du joystick (Play / Pause)
+  else if (digitalRead(BROCHE_JOYSTICK_SW) == LOW) {
+      BoutonActuel = BOUTON_PAUSE_PLAY;
+  }
+
+  //Rotation de l'encodeur (toujours vérifiée pour maintenir DernierEtatCLK à
+jour) int EtatActuelCLK = digitalRead(BROCHE_ENCODEUR_CLK);
+
+  // On détecte N'IMPORTE QUEL changement sur CLK (montant ou descendant)
+  if (EtatActuelCLK != DernierEtatCLK) {
+    // Si DT est différent de CLK, on tourne dans un sens
+    if (digitalRead(BROCHE_ENCODEUR_DT) != EtatActuelCLK) {
+      BoutonActuel = BOUTON_SUIVANT;
+    } else {
+      BoutonActuel = BOUTON_PRECEDENT;
+    }
+  }
+
+  DernierEtatCLK = EtatActuelCLK;
+
+  return BoutonActuel;
+}
+*/
 
 PositionJoystick LirePositionJoystick() {
 
@@ -67,7 +113,6 @@ PositionJoystick LirePositionJoystick() {
   if (bas && droite)
     return BAS_DROIT;
 
-
   // Vérifie les directions
   if (haut)
     return HAUT;
@@ -87,32 +132,30 @@ bool ModeManuel() {
   bool changementEtat = (EtatActuel != EtatPrecedent);
 
   if (changementEtat) {
-    uint8_t Mode_Out[1] = {EtatActuel}; 
-    Message MessageMode = creerMessage(  TYPE_SWITCH_MODE, Mode_Out , 1);
-    //Envoyer le message------------------------
-    esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMode, sizeof(MessageMode));
+    uint8_t Mode_Out[1] = {EtatActuel};
+    Message MessageMode = creerMessage(TYPE_SWITCH_MODE, Mode_Out, 1);
+    // Envoyer le message------------------------
+    esp_now_send(MAC_ROBOT, (uint8_t *)&MessageMode, sizeof(MessageMode));
   }
 
   EtatPrecedent = EtatActuel;
   return EtatActuel;
 }
 
-
-unsigned long precedentMillisMan = 0; 
+unsigned long precedentMillisMan = 0;
 
 void ControlManuelle() {
- uint8_t Mouvement_Out[1] = {LirePositionJoystick()};
- 
- unsigned long MillisActuelMan = millis();
- 
- if ((MillisActuelMan - precedentMillisMan) >= 200) { 
-   precedentMillisMan = millis();
-   Message MessageMouvement = creerMessage(TYPE_MOVEMENT, Mouvement_Out , 1);
+  uint8_t Mouvement_Out[1] = {LirePositionJoystick()};
 
-   Serial.print(Mouvement_Out[0]);
-    //Envoyer le message------------------------
-    esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMouvement, sizeof(MessageMouvement));
+  unsigned long MillisActuelMan = millis();
+
+  if ((MillisActuelMan - precedentMillisMan) >= 200) {
+    precedentMillisMan = millis();
+    Message MessageMouvement = creerMessage(TYPE_MOVEMENT, Mouvement_Out, 1);
+
+    Serial.print(Mouvement_Out[0]);
+    // Envoyer le message------------------------
+    esp_now_send(MAC_ROBOT, (uint8_t *)&MessageMouvement,
+                 sizeof(MessageMouvement));
   }
 }
-
-

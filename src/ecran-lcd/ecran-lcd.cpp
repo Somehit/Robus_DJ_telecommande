@@ -16,7 +16,6 @@
 
 #include <ecran-lcd/ecran-lcd.h>
 
-
 LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 byte CharMusicNoteUp[] = {0b00000, 0b01111, 0b01001, 0b01001,
@@ -38,21 +37,22 @@ byte CharPlay[] = {0b00000, 0b00000, 0b01000, 0b01100,
                    0b01110, 0b01100, 0b01000, 0b00000};
 
 unsigned long precedentMillis = 0; // Pour gérer le temps sans bloquer
-int etatDefilement = 0; // 0 = Pause initiale, 1 = En train de défiler, 2 = Pause de fin
+int etatDefilement =
+    0; // 0 = Pause initiale, 1 = En train de défiler, 2 = Pause de fin
 int indexDefilement = 0; // Position actuelle du défilement
 
 int volume;
 
-
 unsigned long MillisVolumePrecedent = 0;
 unsigned long MillisPlayPrecedent = 0;
 unsigned long MillisSelectPrecedent = 0;
-int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 = MODE_PAUSE, 4 = MODE_PLAY
+int ModeLCD; // 0 = MODE_SELECTION, 1 = MODE_AFFICHAGE, 2 = MODE_VOLUME, 3 =
+             // MODE_PAUSE, 4 = MODE_PLAY
 
 void EcranInit() {
-  
+
   ModeLCD = MODE_SELECTION;
-  
+
   lcd.begin(16, 2);
 
   lcd.clear();
@@ -83,8 +83,10 @@ void EffacerEcran() {
   lcd.setCursor(0, 0);
 }
 
-      uint8_t Musique_Out[1];
-void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* MusiqueActuelle) {
+uint8_t Musique_Out[1];
+
+/* void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int*
+MusiqueActuelle) {
 
   static int RawVolumeTotal = 0;
 
@@ -95,7 +97,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
   int RawVolume = RawVolumeTotal/50;
   int VolumeActuelle = 100.0/4095.0 * RawVolume;
   RawVolumeTotal = 0;
-  static int VolumePrecedent = VolumeActuelle; 
+  static int VolumePrecedent = VolumeActuelle;
   bool VolumeChange = (VolumeActuelle > (VolumePrecedent + 1)) ||
                       (VolumeActuelle < (VolumePrecedent - 1));
   unsigned long MillisSelectActuel = millis();
@@ -105,7 +107,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
 
   static int ModePrecedent = 0;
   static bool BoutonONS = false;
-  static bool AffichageTempo;
+  static bool SelectionTempo;
 
   // Verif si le volume a changer
   if (VolumeChange) {
@@ -141,7 +143,7 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       *IndexMusique = *IndexMusique + 1;
       if (*IndexMusique > NB_CHANSON_MAX){
          *IndexMusique = 0;
-      }      
+      }
     }
 
     if (LireBoutonNavigation() == BOUTON_SELECTION && BoutonONS == false) {
@@ -151,16 +153,15 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       Musique_Out[0] = (*MusiqueActuelle)+1;
       Message MessageMusique = creerMessage(TYPE_SELECT_SONG, Musique_Out, 1);
       //Envoyer le message---------------------------
-          esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMusique, sizeof(MessageMusique));
+          esp_now_send(MAC_ROBOT, (uint8_t *) &MessageMusique,
+sizeof(MessageMusique));
 
       ModeLCD = MODE_AFFICHAGE;
       EffacerEcran();
     }
 
-    if ((MillisSelectActuel - MillisSelectPrecedent > DUREE_AFFICHAGE_SELECTION) &&
-        AffichageTempo) {
-      AffichageTempo = false;
-      ModeLCD = MODE_AFFICHAGE;
+    if ((MillisSelectActuel - MillisSelectPrecedent > DUREE_AFFICHAGE_SELECTION)
+&& SelectionTempo) { SelectionTempo = false; ModeLCD = MODE_AFFICHAGE;
       EffacerEcran();
     }
   }
@@ -172,12 +173,9 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       AfficherMusique(listeChansonArtiste, *MusiqueActuelle, ETAT_PLAYING);
     }
 
-    if ((LireBoutonNavigation() == BOUTON_PRECEDENT || LireBoutonNavigation() == BOUTON_SUIVANT) && BoutonONS == false) {
-      BoutonONS = true;
-      MillisSelectPrecedent = millis();
-      AffichageTempo = true;
-      ModeLCD = MODE_SELECTION;
-      EffacerEcran();
+    if ((LireBoutonNavigation() == BOUTON_PRECEDENT || LireBoutonNavigation() ==
+BOUTON_SUIVANT) && BoutonONS == false) { BoutonONS = true; MillisSelectPrecedent
+= millis(); SelectionTempo = true; ModeLCD = MODE_SELECTION; EffacerEcran();
     }
 
     if (LireBoutonNavigation() == BOUTON_SELECTION && BoutonONS == false) {
@@ -251,16 +249,217 @@ void ControleLCD(listeLecture listeChansonArtiste[], int* IndexMusique, int* Mus
       }
 
     } else {
-      
+
       uint8_t Volume_Out[1] = {VolumeActuelle};
       Message MessageVolume = creerMessage(TYPE_VOLUME, Volume_Out, 1);
-      esp_now_send(MAC_ROBOT, (uint8_t *) &MessageVolume, sizeof(MessageVolume));
-      //Envoyer le message-------------------------------------------------------
-      
+      esp_now_send(MAC_ROBOT, (uint8_t *) &MessageVolume,
+sizeof(MessageVolume));
+      //Envoyer le
+message-------------------------------------------------------
+
       ModeLCD = ModePrecedent;
-      
+
       EffacerEcran();
     }
+  }
+
+  if (VolumeChange) {
+    VolumePrecedent = VolumeActuelle;
+  }
+  return;
+} */
+
+void ControleLCD(listeLecture listeChansonArtiste[], int *IndexMusique,
+                 int *MusiqueActuelle) {
+
+  static int RawVolumeTotal = 0;
+
+  BoutonsNavigation BoutonActuel = LireBoutonNavigation();
+  Serial.println(BoutonActuel);
+
+  for (int i = 0; i < 50; i++) {
+    RawVolumeTotal = RawVolumeTotal + analogRead(BROCHE_VOLUME);
+  }
+
+  int RawVolume = RawVolumeTotal / 50;
+  int VolumeActuelle = 100.0 / 4095.0 * RawVolume;
+  RawVolumeTotal = 0;
+  static int VolumePrecedent = VolumeActuelle;
+  bool VolumeChange = (VolumeActuelle > (VolumePrecedent + 1)) ||
+                      (VolumeActuelle < (VolumePrecedent - 1));
+  unsigned long MillisSelectActuel = millis();
+
+  static int ModePrecedent = 0;
+  static bool BoutonONS = false;
+  static bool SelectionTempo = false;
+
+  // Verif si le volume a changer
+  if (VolumeChange) {
+    if (ModeLCD != MODE_VOLUME) {
+      ModePrecedent = ModeLCD;
+    }
+    MillisVolumePrecedent = millis();
+    ModeLCD = MODE_VOLUME;
+  }
+
+  if (ModeLCD == MODE_SELECTION) {
+
+    AfficherSelection(listeChansonArtiste, *IndexMusique);
+
+    if ((MillisSelectActuel - MillisSelectPrecedent >
+         DUREE_AFFICHAGE_SELECTION) &&
+        SelectionTempo == true) {
+      SelectionTempo = false;
+      ModeLCD = ModePrecedent;
+      EffacerEcran();
+    }
+  }
+
+  if (ModeLCD == MODE_AFFICHAGE) {
+
+    AfficherMusique(listeChansonArtiste, *MusiqueActuelle, ETAT_PLAYING);
+  }
+
+  if (ModeLCD == MODE_PAUSE) {
+
+    AfficherMusique(listeChansonArtiste, *MusiqueActuelle, ETAT_PAUSE);
+  }
+
+  if (ModeLCD == MODE_PLAY) {
+
+    unsigned long MillisPlayActuel = millis();
+
+    if (MillisPlayActuel - MillisPlayPrecedent < DUREE_AFFICHAGE_PLAY) {
+
+      AfficherMusique(listeChansonArtiste, *MusiqueActuelle, ETAT_PLAY);
+
+    } else {
+      ModeLCD = MODE_AFFICHAGE;
+      EffacerEcran();
+    }
+  }
+
+  if (ModeLCD == MODE_VOLUME) {
+
+    unsigned long MillisVolumeActuel = millis();
+
+    if (MillisVolumeActuel - MillisVolumePrecedent < DUREE_AFFICHAGE_VOLUME) {
+
+      if (VolumeChange) {
+        AfficherVolume(VolumeActuelle);
+      }
+
+    } else {
+
+      uint8_t Volume_Out[1] = {VolumeActuelle};
+      Message MessageVolume = creerMessage(TYPE_VOLUME, Volume_Out, 1);
+      esp_now_send(MAC_ROBOT, (uint8_t *)&MessageVolume, sizeof(MessageVolume));
+      // Envoyer le
+      // message-------------------------------------------------------
+
+      ModeLCD = ModePrecedent;
+
+      EffacerEcran();
+    }
+  }
+
+  if (BoutonActuel == BOUTON_PRECEDENT &&
+      (ModeLCD == MODE_SELECTION || ModeLCD == MODE_AFFICHAGE || ModeLCD == MODE_PAUSE) &&
+      BoutonONS == false) {
+    BoutonONS = true;
+
+    EffacerEcran();
+    *IndexMusique = *IndexMusique - 1;
+    if (*IndexMusique < 0) {
+      *IndexMusique = NB_CHANSON_MAX;
+    }
+    if (ModeLCD == MODE_AFFICHAGE || ModeLCD == MODE_PAUSE) {
+      SelectionTempo = true;
+      ModePrecedent = ModeLCD;
+      ModeLCD = MODE_SELECTION;
+    }
+    if (SelectionTempo == true) {
+      MillisSelectPrecedent = MillisSelectActuel;
+    }
+  }
+
+  if (BoutonActuel == BOUTON_SUIVANT &&
+      (ModeLCD == MODE_SELECTION || ModeLCD == MODE_AFFICHAGE || ModeLCD == MODE_PAUSE) &&
+      BoutonONS == false) {
+    BoutonONS = true;
+    EffacerEcran();
+    *IndexMusique = *IndexMusique + 1;
+    if (*IndexMusique > NB_CHANSON_MAX) {
+      *IndexMusique = 0;
+    }
+    if (ModeLCD == MODE_AFFICHAGE || ModeLCD == MODE_PAUSE) {
+      SelectionTempo = true;
+      ModePrecedent = ModeLCD;
+      ModeLCD = MODE_SELECTION;
+    }
+    if (SelectionTempo == true) {
+      MillisSelectPrecedent = MillisSelectActuel;
+    }
+  }
+
+  if (BoutonActuel == BOUTON_SELECTION &&
+      (ModeLCD == MODE_SELECTION || ModeLCD == MODE_AFFICHAGE ) &&
+      BoutonONS == false) {
+    BoutonONS = true;
+    if (ModeLCD == MODE_SELECTION) {
+      *MusiqueActuelle = *IndexMusique;
+
+      Musique_Out[0] = (*MusiqueActuelle) + 1;
+      Message MessageMusique = creerMessage(TYPE_SELECT_SONG, Musique_Out, 1);
+      // Envoyer le message---------------------------
+      esp_now_send(MAC_ROBOT, (uint8_t *)&MessageMusique,
+                   sizeof(MessageMusique));
+
+      ModeLCD = MODE_AFFICHAGE;
+
+    } else
+
+        if (ModeLCD == MODE_AFFICHAGE) {
+      ModeLCD = MODE_SELECTION;
+    }
+    EffacerEcran();
+  }
+
+  if (BoutonActuel == BOUTON_PAUSE_PLAY && ModeLCD == MODE_AFFICHAGE &&
+      BoutonONS == false) {
+    BoutonONS = true;
+
+    uint8_t Pause_Out[1] = {1};
+    Message MessagePause = creerMessage(TYPE_PAUSE_PLAY, Pause_Out, 1);
+    esp_now_send(MAC_ROBOT, (uint8_t *)&MessagePause, sizeof(MessagePause));
+
+    ModeLCD = MODE_PAUSE;
+    EffacerEcran();
+  }
+
+  if (BoutonActuel == BOUTON_PAUSE_PLAY && ModeLCD == MODE_PAUSE &&
+      BoutonONS == false) {
+    BoutonONS = true;
+
+    uint8_t Play_Out[1] = {0};
+    Message MessagePlay = creerMessage(TYPE_PAUSE_PLAY, Play_Out, 1);
+    esp_now_send(MAC_ROBOT, (uint8_t *)&MessagePlay, sizeof(MessagePlay));
+
+    MillisPlayPrecedent = millis();
+    ModeLCD = MODE_PLAY;
+    EffacerEcran();
+  }
+
+    if (BoutonActuel == BOUTON_67 &&
+      BoutonONS == false) {
+    BoutonONS = true;
+    uint8_t SixSeven_Out [1] = {0};
+    Message Message67 = creerMessage(TYPE_START_67, SixSeven_Out, 1);
+    esp_now_send(MAC_ROBOT, (uint8_t *)&Message67, sizeof(Message67));
+  }
+
+  if (BoutonActuel == AUCUN_BOUTON) {
+    BoutonONS = false;
   }
 
   if (VolumeChange) {
@@ -437,5 +636,3 @@ void AfficherVolume(int pourcentage) {
     lcd.write(byte(3));
   }
 }
-
-

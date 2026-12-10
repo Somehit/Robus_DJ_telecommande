@@ -21,7 +21,7 @@ TYPE_MOVEMENT = 9, // 0=rien 1=avance 2=recul 3=gauche 4=droite 5=Avance_Gauche 
 TYPE_MOVEMENT_MODE = 10,
 TYPE_STOP_URGENCE = 11,
 TYPE_ETAT_MUSIQUE = 12,
-TYPE_SLOT_1 = 13, // on ajoute en plus au cas ou
+TYPE_START_67 = 13, // on ajoute en plus au cas ou
 TYPE_SLOT_2 = 14,
 TYPE_SLOT_3 = 15,
 };

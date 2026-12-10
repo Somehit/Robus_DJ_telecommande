@@ -105,7 +105,9 @@ void loop() {
 //Serial.println(ModeManuel());
 // Serial.println(analogRead(BROCHE_VOLUME));
 // Serial.println(100.0/4095.0 * (analogRead(BROCHE_VOLUME)));
-//Serial.println(digitalRead(BROCHE_JOYSTICK_SW));
+
+
+
 ControleLCD(liste_chanson_artiste, ptrIndexMusique, ptrMusiqueActuelle);
 
 

@@ -10,8 +10,8 @@ enum BoutonsNavigation : uint8_t {
   BOUTON_PRECEDENT,
   BOUTON_SUIVANT,
   BOUTON_SELECTION,
-  BOUTON_PAUSE,
-  BOUTON_PLAY
+  BOUTON_PAUSE_PLAY,
+  BOUTON_67
 };
 
 enum PositionJoystick : uint8_t {
@@ -37,9 +37,9 @@ enum ControleMouvement : uint8_t {
 
 const int BROCHE_MODE_MAN = 5;
 
-const int BROCHE_ENCODEUR_CLK = 22; //35
-const int BROCHE_ENCODEUR_DT = 23; //32
-const int BROCHE_ENCODEUR_SW = 16; //33
+const int BROCHE_ENCODEUR_CLK = 22; 
+const int BROCHE_ENCODEUR_DT = 23; 
+const int BROCHE_ENCODEUR_SW = 16; 
 
 const int BROCHE_JOYSTICK_SW = 32;
 const int BROCHE_JOYSTICK_VRX = 35;
