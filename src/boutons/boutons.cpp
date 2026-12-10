@@ -19,7 +19,7 @@ void BoutonsInit() {
 }
 
 // Fontionne mais Empeche les commande quand entre deux coche
-BoutonsNavigation LireBoutonNavigation() {
+/* BoutonsNavigation LireBoutonNavigation() {
 
   if ((digitalRead(BROCHE_ENCODEUR_SW) == LOW)) {
     return BOUTON_SELECTION;
@@ -54,26 +54,29 @@ BoutonsNavigation LireBoutonNavigation() {
   }
 
   return AUCUN_BOUTON;
-}
+} */
 
-/* BoutonsNavigation LireBoutonNavigation() {
+BoutonsNavigation LireBoutonNavigation() {
   static int DernierEtatCLK = HIGH;
   BoutonsNavigation BoutonActuel = AUCUN_BOUTON;
+  int EtatActuelCLK = digitalRead(BROCHE_ENCODEUR_CLK);
 
-  //Bouton de l'encodeur
-  if (digitalRead(BROCHE_ENCODEUR_SW) == LOW) {
+  // Bouton de l'encodeur
+  if ((digitalRead(BROCHE_ENCODEUR_SW) == LOW)) {
     BoutonActuel = BOUTON_SELECTION;
   }
-  //Bouton du joystick (Play / Pause)
-  else if (digitalRead(BROCHE_JOYSTICK_SW) == LOW) {
-      BoutonActuel = BOUTON_PAUSE_PLAY;
+
+  if (digitalRead(BROCHE_JOYSTICK_SW) == LOW) {
+    if (Millis67Precedent == -1) {
+      Millis67Precedent = millis();
+    }
   }
 
-  //Rotation de l'encodeur (toujours vérifiée pour maintenir DernierEtatCLK à
-jour) int EtatActuelCLK = digitalRead(BROCHE_ENCODEUR_CLK);
+  // Rotation de l'encodeur (toujours vérifiée pour maintenir DernierEtatCLK à
+  // jour)
 
   // On détecte N'IMPORTE QUEL changement sur CLK (montant ou descendant)
-  if (EtatActuelCLK != DernierEtatCLK) {
+  if (EtatActuelCLK != DernierEtatCLK && EtatActuelCLK == HIGH) {
     // Si DT est différent de CLK, on tourne dans un sens
     if (digitalRead(BROCHE_ENCODEUR_DT) != EtatActuelCLK) {
       BoutonActuel = BOUTON_SUIVANT;
@@ -84,9 +87,21 @@ jour) int EtatActuelCLK = digitalRead(BROCHE_ENCODEUR_CLK);
 
   DernierEtatCLK = EtatActuelCLK;
 
+  if (Millis67Precedent != -1) {
+
+    if (digitalRead(BROCHE_JOYSTICK_SW) == HIGH) {
+      if (millis() - Millis67Precedent < 3000) {
+        Serial.println("===============================================");
+        BoutonActuel = BOUTON_PAUSE_PLAY;
+      } else {
+        Serial.println("==mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm=");
+        BoutonActuel = BOUTON_67;
+      }
+      Millis67Precedent = -1;
+    }
+  }
   return BoutonActuel;
 }
-*/
 
 PositionJoystick LirePositionJoystick() {
 
