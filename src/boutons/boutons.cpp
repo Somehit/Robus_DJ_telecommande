@@ -90,7 +90,7 @@ BoutonsNavigation LireBoutonNavigation() {
   if (Millis67Precedent != -1) {
 
     if (digitalRead(BROCHE_JOYSTICK_SW) == HIGH) {
-      if (millis() - Millis67Precedent < 3000) {
+      if (millis() - Millis67Precedent < 1500) {
         Serial.println("===============================================");
         BoutonActuel = BOUTON_PAUSE_PLAY;
       } else {
