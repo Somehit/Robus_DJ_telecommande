@@ -90,10 +90,10 @@ BoutonsNavigation LireBoutonNavigation() {
   if (Millis67Precedent != -1) {
 
     if (digitalRead(BROCHE_JOYSTICK_SW) == HIGH) {
-      if (millis() - Millis67Precedent < 1500) {
-        BoutonActuel = BOUTON_PAUSE_PLAY;
-      } else {
+      if (millis() - Millis67Precedent < 1300) {
         BoutonActuel = BOUTON_67;
+      } else {
+        BoutonActuel = BOUTON_PAUSE_PLAY;
       }
       Millis67Precedent = -1;
     }
